@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr" data-kok="assets/">
+<head>
+<meta charset="utf-8">
+<title>Viking Savaşı</title>
+<meta name="description" content="Tarayıcıda oynanan 18+ gerçekçi kılıç savaşı oyunu. Telefonun kılıç olur: ekrandaki QR kodu okut, savur.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Alegreya+Sans:wght@500;700&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<script>
+{ // telefon mu, ekran mı?
+  const kucuk = matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches && Math.min(innerWidth, innerHeight) < 600;
+  const yukle = f => { const s = document.createElement('script'); s.type = 'module'; s.src = 'js/' + f + '.js'; document.body.append(s); };
+  window.globalThis = window; if (![].flat) { Array.prototype.flat = function () { return [].concat(...this); }; Array.prototype.flatMap = function (f) { return this.map(f).flat(); }; }
+  const olur = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } };
+  const oyun = () => { if (!olur()) { document.body.insertAdjacentHTML('afterbegin', '<div id="olmaz">Bu tarayıcı oyunu açamıyor.<br>Bilgisayarı televizyona HDMI kablosu ya da AirPlay ile bağla.</div>'); return; } document.body.insertAdjacentHTML('afterbegin', document.getElementById('oyun-sablon').innerHTML); yukle('oyun'); };
+  addEventListener('DOMContentLoaded', () => {
+    if (!kucuk || document.documentElement.dataset.yayin) return oyun();
+    document.body.insertAdjacentHTML('beforeend', document.getElementById('sec-sablon').innerHTML);
+    const git = f => { document.getElementById('sec').remove(); f(); };
+    document.getElementById('sec-kum').onclick = () => { location.href = 'telefon.html'; }; document.getElementById('sec-oyun').onclick = () => git(oyun);
+  });
+}
+</script>
+<template id="sec-sablon"><div id="sec"><h1>Viking Savaşı</h1>
+<button id="sec-kum"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="19" y="6" width="22" height="46" rx="4"/><path d="M8 20q-4 10 0 20M52 20q4 10 0 20"/></svg><span>Bu telefon kılıç olsun</span></button>
+<button id="sec-oyun"><svg viewBox="0 0 60 60" fill="currentColor"><path d="M18 10l32 20-32 20z"/></svg><span>Oyunu burada oyna</span></button></div></template>
+<template id="oyun-sablon"><canvas id="oyun"></canvas><div id="karart"></div><div id="kan"></div><div id="dalga"></div>
+<svg id="sessiz" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15h7l9-8v26l-9-8H5zM28 15l8 10M36 15l-8 10"/></svg>
+<div id="ders">
+<svg id="d-savur" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M22 52A44 44 0 0 1 96 46" stroke-dasharray="3 9" stroke-linecap="round"/><g class="sal"><rect x="47" y="34" width="26" height="52" rx="5" fill="#100e0caa"/><path d="M56 78h8"/></g></svg>
+<svg id="d-yuru" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><rect x="36" y="12" width="48" height="96" rx="8" fill="#100e0c88"/><path d="M60 78V36M50 45l10-10 10 10" stroke-linecap="round"/><circle class="ile" cx="60" cy="80" r="9" fill="currentColor"/></svg>
+<svg id="d-kalkan" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4"><rect x="10" y="12" width="48" height="96" rx="8" fill="#100e0c88"/><circle cx="34" cy="66" r="8" fill="currentColor"/><circle class="bs" cx="34" cy="66" r="16"/><path d="M80 60h30l7-5-7-5H80M80 42v26M80 55H66" /><circle cx="63" cy="55" r="3"/></svg>
+<svg id="d-savur-f" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4"><path d="M18 40A52 52 0 0 1 102 40" stroke-dasharray="3 9" stroke-linecap="round"/><g class="sal" style="transform-origin:50% 100%"><rect x="42" y="40" width="36" height="56" rx="18" fill="#100e0caa"/><path d="M60 40v22M42 62h36"/><path d="M43 60V56a17 17 0 0 1 16-15v19z" fill="currentColor"/></g></svg>
+<svg id="d-yuru-f" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4"><g fill="#100e0caa"><rect x="44" y="22" width="32" height="32" rx="6"/><rect x="8" y="60" width="32" height="32" rx="6"/><rect x="44" y="60" width="32" height="32" rx="6"/><rect x="80" y="60" width="32" height="32" rx="6"/></g><g fill="currentColor" stroke="none" font-size="18" font-weight="700" text-anchor="middle"><text x="60" y="45">W</text><text x="24" y="83">A</text><text x="60" y="83">S</text><text x="96" y="83">D</text></g></svg>
+<svg id="d-kalkan-f" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4"><rect x="12" y="34" width="36" height="56" rx="18" fill="#100e0caa"/><path d="M30 34v22M12 56h36"/><path class="bs" d="M31 35a17 17 0 0 1 16 15v5H31z" fill="currentColor"/><path d="M80 60h30l7-5-7-5H80M80 42v26M80 55H66" /><circle cx="63" cy="55" r="3"/></svg>
+<svg id="d-iki" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><rect x="36" y="12" width="48" height="96" rx="8" fill="#100e0c88"/><circle cx="49" cy="78" r="7" fill="currentColor"/><circle cx="71" cy="78" r="7" fill="currentColor"/><circle class="bs" cx="49" cy="78" r="13"/><circle class="bs" cx="71" cy="78" r="13"/><path d="M60 24v24M52 48h16" stroke-linecap="round"/></svg>
+<svg id="d-iki-f" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4"><rect x="16" y="42" width="38" height="38" rx="7" fill="#100e0caa"/><text x="35" y="69" fill="currentColor" stroke="none" font-size="23" font-weight="700" text-anchor="middle">Q</text><path d="M88 20v52M76 72h24M88 72v26" stroke-linecap="round"/><circle cx="88" cy="80" r="6" fill="currentColor"/><circle cx="88" cy="93" r="6" fill="currentColor"/></svg></div>
+<div id="ust"><h1>Viking Savaşı</h1></div>
+<button id="basla" aria-label="Oyna"><svg viewBox="0 0 60 60" fill="currentColor"><path d="M14 6l40 24-40 24z"/></svg></button>
+<button id="kay" aria-label="Kaynaklar">i</button>
+<div id="qr"><div class="kart"><canvas id="qrkod"></canvas><p><span id="qrbas">Telefonla okut</span><small id="qrnot"></small></p></div>
+<button id="fare"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3"><rect x="17" y="8" width="26" height="44" rx="13"/><path d="M30 8v16M17 24h26"/></svg>Fareyle oyna</button></div>
+<div id="tv"><svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="34" height="21" rx="2"/><path d="M13 29h14"/></svg><span></span></div>
+<div id="son"><div id="sayi">0</div><div class="r"><svg viewBox="0 0 30 30" fill="currentColor"><path d="M5 8l5 5 5-8 5 8 5-5-2 15H7z"/></svg><span id="rekor">0</span></div><svg class="t" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><g class="sal"><rect x="47" y="34" width="26" height="52" rx="5"/><path d="M56 78h8"/></g></svg></div>
+<dialog id="kaynak"><h2>Kaynaklar</h2>
+<p>Ses: <a href="https://play0ad.com">0 A.D.</a> ses kayıtları © Wildfire Games, <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> (kesildi, düzenlendi; ses paketi aynı lisansla paylaşılır). Still North Media, lavender, rubberduck, Kenney, EZduzziteh (CC0).</p>
+<p>Model ve doku: Poly Haven (CC0), MakeHuman topluluğu (CC0).</p>
+<p>Kod: three.js, meshoptimizer, PeerJS, qrcode-generator, vrm-avatar-maker (© 2026 Flemming Funch) – MIT.</p><button>Kapat</button></dialog>
+<div id="perde"><div><i id="dolu"></i></div></div></template>
+</body>
+</html>

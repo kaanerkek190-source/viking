@@ -1,0 +1,18 @@
+KAYNAKLAR
+
+SES
+- 0 A.D. oyununun ses kayıtları (c) Wildfire Games, Creative Commons Attribution-ShareAlike 3.0
+  http://creativecommons.org/licenses/by-sa/3.0/   http://www.wildfiregames.com/
+  Kayıtlar kesildi, seviyeleri düzenlendi ve tek pakette toplandı. public/assets/ses içindeki paket aynı lisansla (CC BY-SA 3.0) paylaşılır.
+- Still North Media kılıç/balta kayıtları, lavender (Organic Wooshes, Kitchen Knives), rubberduck (80 CC0 RPG SFX), Kenney (RPG Audio), EZduzziteh (Squish Sounds): CC0
+
+MODEL VE DOKU
+- Poly Haven (polyhaven.com): CC0
+- MakeHuman ekibi ve topluluğu: CC0
+
+KOD
+- three.js, meshoptimizer, qrcode-generator, esbuild, Node.js: MIT
+- PeerJS, eventemitter3, peerjs-js-binarypack, sdp: MIT; webrtc-adapter: BSD-3-Clause; msgpack: ISC (yalnız internet sürümü)
+- vrm-avatar-maker (biçim okuma kodu), Copyright (c) 2026 Flemming Funch: MIT
+
+Animasyonların hepsi bu oyun için sıfırdan yapıldı.
