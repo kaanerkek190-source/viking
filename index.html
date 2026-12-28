@@ -1,23 +1,30 @@
 <!DOCTYPE html>
-<html lang="tr" data-kok="assets/">
+<html lang="tr" data-kok="assets/" data-sik="1">
 <head>
 <meta charset="utf-8">
 <title>Viking Savaşı</title>
 <meta name="description" content="Tarayıcıda oynanan 18+ gerçekçi kılıç savaşı oyunu. Telefonun kılıç olur: ekrandaki QR kodu okut, savur.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Alegreya+Sans:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Alegreya+Sans:wght@500;700&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="stil.css">
 </head>
 <body>
+<div id="perde"><h1>Viking Savaşı</h1><div><i id="dolu"></i></div><b id="yuzde">%1</b></div>
+<script>
+// açılırken bir şey ters giderse siyah ekranda kalma: ne olduğunu yaz
+window.hata = function (m) { var y = document.getElementById('yuzde'); if (window.ready || !y || y.className) return; y.className = 'hata'; y.innerHTML = 'Bu tarayıcı oyunu açamadı.<br>Bilgisayarda aç, HDMI ya da AirPlay ile televizyona yansıt.<small></small>'; y.lastChild.textContent = String(m).slice(0, 160); };
+window.addEventListener('error', function (e) { if (e.message) hata(e.message); else if (e.target && e.target.tagName === 'SCRIPT') hata('oyun dosyası inmedi'); }, true);
+window.addEventListener('unhandledrejection', function (e) { hata(e.reason && e.reason.message || e.reason); });
+</script>
 <script>
 { // telefon mu, ekran mı?
   const kucuk = matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches && Math.min(innerWidth, innerHeight) < 600;
   const yukle = f => { const s = document.createElement('script'); s.type = 'module'; s.src = 'js/' + f + '.js'; document.body.append(s); };
-  window.globalThis = window; if (![].flat) { Array.prototype.flat = function () { return [].concat(...this); }; Array.prototype.flatMap = function (f) { return this.map(f).flat(); }; }
+  window.globalThis = window; if (!Object.fromEntries) Object.fromEntries = l => { const o = {}; for (const e of l) o[e[0]] = e[1]; return o; }; if (![].flat) { Array.prototype.flat = function () { return [].concat(...this); }; Array.prototype.flatMap = function (f) { return this.map(f).flat(); }; }
   const olur = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } };
-  const oyun = () => { if (!olur()) { document.body.insertAdjacentHTML('afterbegin', '<div id="olmaz">Bu tarayıcı oyunu açamıyor.<br>Bilgisayarı televizyona HDMI kablosu ya da AirPlay ile bağla.</div>'); return; } document.body.insertAdjacentHTML('afterbegin', document.getElementById('oyun-sablon').innerHTML); yukle('oyun'); };
+  const oyun = () => { document.getElementById('perde').style.display = ''; if (!olur()) { document.getElementById('perde').remove(); document.body.insertAdjacentHTML('afterbegin', '<div id="olmaz">Bu tarayıcı oyunu açamıyor.<br>Bilgisayarı televizyona HDMI kablosu ya da AirPlay ile bağla.</div>'); return; } document.body.insertAdjacentHTML('afterbegin', document.getElementById('oyun-sablon').innerHTML); yukle('oyun'); };
   addEventListener('DOMContentLoaded', () => {
-    if (!kucuk || document.documentElement.dataset.yayin) return oyun();
+    if (!kucuk || document.documentElement.dataset.yayin) return oyun(); document.getElementById('perde').style.display = 'none';
     document.body.insertAdjacentHTML('beforeend', document.getElementById('sec-sablon').innerHTML);
     const git = f => { document.getElementById('sec').remove(); f(); };
     document.getElementById('sec-kum').onclick = () => { location.href = 'telefon.html'; }; document.getElementById('sec-oyun').onclick = () => git(oyun);
@@ -49,6 +56,6 @@
 <p>Ses: <a href="https://play0ad.com">0 A.D.</a> ses kayıtları © Wildfire Games, <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> (kesildi, düzenlendi; ses paketi aynı lisansla paylaşılır). Still North Media, lavender, rubberduck, Kenney, EZduzziteh (CC0).</p>
 <p>Model ve doku: Poly Haven (CC0), MakeHuman topluluğu (CC0).</p>
 <p>Kod: three.js, meshoptimizer, PeerJS, qrcode-generator, vrm-avatar-maker (© 2026 Flemming Funch) – MIT.</p><button>Kapat</button></dialog>
-<div id="perde"><div><i id="dolu"></i></div></div></template>
+</template>
 </body>
 </html>
