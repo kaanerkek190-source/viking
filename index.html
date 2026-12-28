@@ -1,19 +1,21 @@
 <!DOCTYPE html>
-<html lang="tr" data-kok="assets/" data-sik="1" data-v="199e5ffb">
+<html lang="tr" data-kok="assets/" data-sik="1" data-v="f1502759">
 <head>
 <meta charset="utf-8">
 <title>Viking Savaşı</title>
 <meta name="description" content="Tarayıcıda oynanan 18+ gerçekçi kılıç savaşı oyunu. Telefonun kılıç olur: ekrandaki QR kodu okut, savur.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<script>(function(){var d;try{d=localStorage.vikingDil}catch(e){}if(d!=='tr'&&d!=='en'){d='en';try{if(/(^|,)tr/i.test((navigator.languages||[navigator.language]).join(','))||/Istanbul/.test(Intl.DateTimeFormat().resolvedOptions().timeZone))d='tr'}catch(e){}}document.documentElement.lang=d})();</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Alegreya+Sans:wght@500;700&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="stil.css?v=199e5ffb">
+<link rel="stylesheet" href="stil.css?v=f1502759">
 </head>
 <body>
-<div id="perde"><h1>Viking Savaşı</h1><div><i id="dolu"></i></div><b id="yuzde">%1</b></div>
+<div id="perde"><h1 data-t="baslik">Viking Savaşı</h1><div><i id="dolu"></i></div><b id="yuzde">%1</b></div>
 <script>
 // açılırken bir şey ters giderse siyah ekranda kalma: ne olduğunu yaz
-window.hata = function (m) { var y = document.getElementById('yuzde'); if (window.ready || !y || y.className) return; y.className = 'hata'; y.innerHTML = 'Bu tarayıcı oyunu açamadı.<br>Bilgisayarda aç, HDMI ya da AirPlay ile televizyona yansıt.<small></small>'; y.lastChild.textContent = String(m).slice(0, 160); };
-window.addEventListener('error', function (e) { if (e.message) hata(e.message); else if (e.target && e.target.tagName === 'SCRIPT') hata('oyun dosyası inmedi'); }, true);
+window.en = function () { return document.documentElement.lang === 'en'; };
+window.hata = function (m) { var y = document.getElementById('yuzde'); if (window.ready || !y || y.className) return; y.className = 'hata'; y.innerHTML = (en() ? 'This browser could not open the game.<br>Open it on a computer and send it to the TV with HDMI or AirPlay.' : 'Bu tarayıcı oyunu açamadı.<br>Bilgisayarda aç, HDMI ya da AirPlay ile televizyona yansıt.') + '<small></small>'; y.lastChild.textContent = String(m).slice(0, 160); };
+window.addEventListener('error', function (e) { if (e.message) hata(e.message); else if (e.target && e.target.tagName === 'SCRIPT') hata(en() ? 'a game file did not download' : 'oyun dosyası inmedi'); }, true);
 window.addEventListener('unhandledrejection', function (e) { hata(e.reason && e.reason.message || e.reason); });
 </script>
 <script>
@@ -21,20 +23,25 @@ window.addEventListener('unhandledrejection', function (e) { hata(e.reason && e.
   const kucuk = matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches && Math.min(innerWidth, innerHeight) < 600;
   const yukle = f => { const s = document.createElement('script'); s.type = 'module'; s.src = 'js/' + f + '.js' + (document.documentElement.dataset.v ? '?v=' + document.documentElement.dataset.v : ''); document.body.append(s); };
   { const D = document.documentElement.dataset, f = window.fetch; if (D.v) window.fetch = (u, o) => f.call(window, typeof u === 'string' && u.indexOf(D.kok) === 0 ? u + '?v=' + D.v : u, o); } // yeni sürüm çıkınca eski dosya kullanılmasın
-  window.globalThis = window; if (!Object.fromEntries) Object.fromEntries = l => { const o = {}; for (const e of l) o[e[0]] = e[1]; return o; }; if (![].flat) { Array.prototype.flat = function () { return [].concat(...this); }; Array.prototype.flatMap = function (f) { return this.map(f).flat(); }; }
+  window.globalThis = window; if (!Object.fromEntries) Object.fromEntries = l => { const o = {}; for (const e of l) o[e[0]] = e[1]; return o; }; if (![].at) Array.prototype.at = function (i) { return this[i < 0 ? this.length + i : i]; }; if (![].flat) { Array.prototype.flat = function () { return [].concat(...this); }; Array.prototype.flatMap = function (f) { return this.map(f).flat(); }; }
   const olur = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } };
-  const oyun = () => { document.getElementById('perde').style.display = ''; if (!olur()) { document.getElementById('perde').remove(); document.body.insertAdjacentHTML('afterbegin', '<div id="olmaz">Bu tarayıcı oyunu açamıyor.<br>Bilgisayarı televizyona HDMI kablosu ya da AirPlay ile bağla.</div>'); return; } document.body.insertAdjacentHTML('afterbegin', document.getElementById('oyun-sablon').innerHTML); yukle('oyun'); };
+  const oyun = () => { document.getElementById('perde').style.display = ''; if (!olur()) { document.getElementById('perde').remove(); document.body.insertAdjacentHTML('afterbegin', '<div id="olmaz">' + (en() ? 'This browser cannot open the game.<br>Connect a computer to the TV with HDMI or AirPlay.' : 'Bu tarayıcı oyunu açamıyor.<br>Bilgisayarı televizyona HDMI kablosu ya da AirPlay ile bağla.') + '</div>'); return; } document.body.insertAdjacentHTML('afterbegin', document.getElementById('oyun-sablon').innerHTML); yukle('oyun'); };
   addEventListener('DOMContentLoaded', () => {
-    if (!kucuk || document.documentElement.dataset.yayin) return oyun(); document.getElementById('perde').style.display = 'none';
-    document.body.insertAdjacentHTML('beforeend', document.getElementById('sec-sablon').innerHTML);
-    const git = f => { document.getElementById('sec').remove(); f(); };
-    document.getElementById('sec-kum').onclick = () => { location.href = 'telefon.html'; }; document.getElementById('sec-oyun').onclick = () => git(oyun);
+    const D = document.documentElement, q = location.search; if (D.dataset.yayin || !kucuk && (/[?&]test/.test(q) || !olur())) return oyun(); document.getElementById('perde').style.display = 'none';
+    document.body.insertAdjacentHTML('beforeend', document.getElementById(kucuk ? 'sec-sablon' : 'sec2-sablon').innerHTML); const sec = document.getElementById('sec'), B = [...sec.querySelectorAll('.b')];
+    const dil = x => { if (x) { D.lang = x; try { localStorage.vikingDil = x; } catch (e) { } } for (const e of sec.querySelectorAll('[data-en]')) { if (!e.dataset.tr) e.dataset.tr = e.innerHTML; e.innerHTML = en() ? e.dataset.en : e.dataset.tr; } for (const b of sec.querySelectorAll('[data-dil]')) b.classList.toggle('secili', b.dataset.dil === D.lang); document.title = document.querySelector('#perde h1').textContent = en() ? 'Viking War' : 'Viking Savaşı'; }; dil();
+    sec.addEventListener('click', e => { const b = e.target.closest('[data-dil]'); if (b) { e.stopPropagation(); dil(b.dataset.dil); } });
+    const git = f => { sec.remove(); f(); }; document.getElementById(kucuk ? 'sec-kum' : 'sec-klv').onclick = () => { location.href = kucuk ? 'telefon.html' : 'klavye.html'; }; document.getElementById('sec-oyun').onclick = () => git(oyun);
+    sec.addEventListener('keydown', e => { const L = [...sec.querySelectorAll('button')], i = L.indexOf(document.activeElement), k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (k) { L[(i + k + L.length) % L.length].focus(); e.preventDefault(); } }); B[0].focus({ preventScroll: true }); // televizyon kumandasıyla da seçilir
   });
 }
 </script>
-<template id="sec-sablon"><div id="sec"><h1>Viking Savaşı</h1>
-<button id="sec-kum"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="19" y="6" width="22" height="46" rx="4"/><path d="M8 20q-4 10 0 20M52 20q4 10 0 20"/></svg><span>Bu telefon kılıç olsun</span></button>
-<button id="sec-oyun"><svg viewBox="0 0 60 60" fill="currentColor"><path d="M18 10l32 20-32 20z"/></svg><span>Oyunu burada oyna</span></button></div></template>
+<template id="sec-sablon"><div id="sec"><h1 data-en="Viking War">Viking Savaşı</h1>
+<button id="sec-kum" class="b"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="19" y="6" width="22" height="46" rx="4"/><path d="M8 20q-4 10 0 20M52 20q4 10 0 20"/></svg><span data-en="Use this phone as the sword">Bu telefon kılıç olsun</span></button>
+<button id="sec-oyun" class="b"><svg viewBox="0 0 60 60" fill="currentColor"><path d="M18 10l32 20-32 20z"/></svg><span data-en="Play the game here">Oyunu burada oyna</span></button><div class="dilsec"><button data-dil="tr">Türkçe</button><button data-dil="en">English</button></div></div></template>
+<template id="sec2-sablon"><div id="sec" class="genis"><h1 data-en="Viking War">Viking Savaşı</h1><div class="ikili">
+<button id="sec-oyun" class="b"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="19" y="6" width="22" height="46" rx="4"/><path d="M8 20q-4 10 0 20M52 20q4 10 0 20"/></svg><span><b data-en="Play with your phone">Telefonla oyna</b><small data-en="Your phone becomes the sword">Telefonun kılıç olur</small></span></button>
+<button id="sec-klv" class="b"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="15" width="54" height="31" rx="4"/><path d="M11 24h2M20 24h2M29 24h2M38 24h2M47 24h2M11 31h2M20 31h2M29 31h2M38 31h2M47 31h2M18 39h24"/></svg><span><b data-en="Play with a keyboard">Klavyeyle oyna</b><small data-en="A separate game, on a computer">Bilgisayarda, ayrı bir oyun</small></span></button></div><div class="dilsec"><button data-dil="tr">Türkçe</button><button data-dil="en">English</button></div></div></template>
 <template id="oyun-sablon"><canvas id="oyun"></canvas><div id="karart"></div><div id="kan"></div><div id="dalga"></div>
 <svg id="sessiz" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15h7l9-8v26l-9-8H5zM28 15l8 10M36 15l-8 10"/></svg>
 <div id="ders">
@@ -46,17 +53,18 @@ window.addEventListener('unhandledrejection', function (e) { hata(e.reason && e.
 <svg id="d-kalkan-f" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4"><rect x="12" y="34" width="36" height="56" rx="18" fill="#100e0caa"/><path d="M30 34v22M12 56h36"/><path class="bs" d="M31 35a17 17 0 0 1 16 15v5H31z" fill="currentColor"/><path d="M80 60h30l7-5-7-5H80M80 42v26M80 55H66" /><circle cx="63" cy="55" r="3"/></svg>
 <svg id="d-iki" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><rect x="36" y="12" width="48" height="96" rx="8" fill="#100e0c88"/><circle cx="49" cy="78" r="7" fill="currentColor"/><circle cx="71" cy="78" r="7" fill="currentColor"/><circle class="bs" cx="49" cy="78" r="13"/><circle class="bs" cx="71" cy="78" r="13"/><path d="M60 24v24M52 48h16" stroke-linecap="round"/></svg>
 <svg id="d-iki-f" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4"><rect x="16" y="42" width="38" height="38" rx="7" fill="#100e0caa"/><text x="35" y="69" fill="currentColor" stroke="none" font-size="23" font-weight="700" text-anchor="middle">Q</text><path d="M88 20v52M76 72h24M88 72v26" stroke-linecap="round"/><circle cx="88" cy="80" r="6" fill="currentColor"/><circle cx="88" cy="93" r="6" fill="currentColor"/></svg></div>
-<div id="ust"><h1>Viking Savaşı</h1></div>
-<button id="basla" aria-label="Oyna"><svg viewBox="0 0 60 60" fill="currentColor"><path d="M14 6l40 24-40 24z"/></svg></button>
-<button id="kay" aria-label="Kaynaklar">i</button>
-<div id="qr"><div class="kart"><canvas id="qrkod"></canvas><p><span id="qrbas">Telefonla okut</span><small id="qrnot"></small></p></div>
-<button id="fare"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3"><rect x="17" y="8" width="26" height="44" rx="13"/><path d="M30 8v16M17 24h26"/></svg>Fareyle oyna</button></div>
+<div id="ust"><h1 data-t="baslik">Viking Savaşı</h1></div>
+<button id="basla" data-t="oyna" data-a="aria-label" aria-label="Oyna"><svg viewBox="0 0 60 60" fill="currentColor"><path d="M14 6l40 24-40 24z"/></svg></button>
+<button id="kay" data-t="kaynaklar" data-a="aria-label" aria-label="Kaynaklar">i</button>
+<div id="qr"><div class="kart"><canvas id="qrkod"></canvas><p><span id="qrbas" data-t="okut">Telefonla okut</span><small id="qrnot"></small></p></div>
+<button id="fare"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3"><rect x="17" y="8" width="26" height="44" rx="13"/><path d="M30 8v16M17 24h26"/></svg><span data-t="klv_oyna">Klavyeyle oyna</span></button></div>
+<div id="dilq" class="dilsec"><button data-dil="tr">Türkçe</button><button data-dil="en">English</button></div>
 <div id="tv"><svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="34" height="21" rx="2"/><path d="M13 29h14"/></svg><span></span></div>
 <div id="son"><div id="sayi">0</div><div class="r"><svg viewBox="0 0 30 30" fill="currentColor"><path d="M5 8l5 5 5-8 5 8 5-5-2 15H7z"/></svg><span id="rekor">0</span></div><svg class="t" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><g class="sal"><rect x="47" y="34" width="26" height="52" rx="5"/><path d="M56 78h8"/></g></svg></div>
-<dialog id="kaynak"><h2>Kaynaklar</h2>
-<p>Ses: <a href="https://play0ad.com">0 A.D.</a> ses kayıtları © Wildfire Games, <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> (kesildi, düzenlendi; ses paketi aynı lisansla paylaşılır). Still North Media, lavender, rubberduck, Kenney, EZduzziteh (CC0).</p>
-<p>Model ve doku: Poly Haven (CC0), MakeHuman topluluğu (CC0).</p>
-<p>Kod: three.js, meshoptimizer, PeerJS, qrcode-generator, vrm-avatar-maker (© 2026 Flemming Funch) – MIT.</p><button>Kapat</button></dialog>
+<dialog id="kaynak"><h2 data-t="kaynaklar">Kaynaklar</h2>
+<p><span data-t="k_ses">Ses</span>: <a href="https://play0ad.com">0 A.D.</a> <span data-t="k_kayit">ses kayıtları</span> © Wildfire Games, <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> <span data-t="k_duz"></span>. Still North Media, lavender, rubberduck, Kenney, EZduzziteh (CC0).</p>
+<p><span data-t="k_model">Model ve doku</span>: Poly Haven (CC0), <span data-t="k_top">MakeHuman topluluğu</span> (CC0).</p>
+<p><span data-t="k_kod">Kod</span>: three.js, meshoptimizer, PeerJS, qrcode-generator, vrm-avatar-maker (© 2026 Flemming Funch) – MIT.</p><button data-t="kapat">Kapat</button></dialog>
 </template>
 </body>
 </html>

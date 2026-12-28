@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr" data-kok="assets/" data-sik="1" data-v="f1502759">
+<head>
+<meta charset="utf-8">
+<title>Viking Savaşı</title>
+<meta name="description" content="Klavye ve fareyle oynanan 18+ gerçekçi Viking savaşı oyunu. Keyboard and mouse Viking sword fighting game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(function(){var d;try{d=localStorage.vikingDil}catch(e){}if(d!=='tr'&&d!=='en'){d='en';try{if(/(^|,)tr/i.test((navigator.languages||[navigator.language]).join(','))||/Istanbul/.test(Intl.DateTimeFormat().resolvedOptions().timeZone))d='tr'}catch(e){}}document.documentElement.lang=d})();</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Alegreya+Sans:wght@500;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="stil.css?v=f1502759">
+</head>
+<body class="klavye">
+<div id="perde"><h1 data-t="baslik">Viking Savaşı</h1><div><i id="dolu"></i></div><b id="yuzde">%1</b></div>
+<script>
+window.hata = function (m) { var y = document.getElementById('yuzde'), en = document.documentElement.lang === 'en'; if (window.ready || !y || y.className) return; y.className = 'hata'; y.innerHTML = (en ? 'This browser could not open the game.<br>Try Chrome or Safari on a computer.' : 'Bu tarayıcı oyunu açamadı.<br>Bilgisayarda Chrome ya da Safari ile dene.') + '<small></small>'; y.lastChild.textContent = String(m).slice(0, 160); };
+window.addEventListener('error', function (e) { if (e.message) hata(e.message); else if (e.target && e.target.tagName === 'SCRIPT') hata('js'); }, true);
+window.addEventListener('unhandledrejection', function (e) { hata(e.reason && e.reason.message || e.reason); });
+{ const D = document.documentElement.dataset, f = window.fetch; if (D.v) window.fetch = (u, o) => f.call(window, typeof u === 'string' && u.indexOf(D.kok) === 0 ? u + '?v=' + D.v : u, o); window.globalThis = window; if (!Object.fromEntries) Object.fromEntries = l => { const o = {}; for (const e of l) o[e[0]] = e[1]; return o; }; if (![].at) Array.prototype.at = function (i) { return this[i < 0 ? this.length + i : i]; }; if (![].flat) { Array.prototype.flat = function () { return [].concat(...this); }; Array.prototype.flatMap = function (f) { return this.map(f).flat(); }; } }
+</script>
+<canvas id="oyun"></canvas><div id="karart"></div><div id="kan"></div><div id="dalga"></div>
+<svg id="sessiz" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15h7l9-8v26l-9-8H5zM28 15l8 10M36 15l-8 10"/></svg>
+<svg id="yonler" viewBox="-60 -60 120 120" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><g data-y="ust"><path d="M-13-25L0-37 13-25"/></g><g data-y="alt"><path d="M-13 25L0 37 13 25"/></g><g data-y="sol"><path d="M-25-13L-37 0-25 13"/></g><g data-y="sag"><path d="M25-13L37 0 25 13"/></g><circle r="2.2" fill="currentColor" stroke="none"/></svg>
+<div id="bitirI"><svg viewBox="0 0 60 60" fill="currentColor"><path d="M30 4C16 4 8 14 8 26c0 8 4 13 9 16v9h26v-9c5-3 9-8 9-16C52 14 44 4 30 4zM20 33a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm20 0a6 6 0 1 1 0-12 6 6 0 0 1 0 12zM27 41l3-7 3 7z"/></svg></div>
+<div id="kombo"></div><div id="yazi"></div>
+<div id="ders">
+<svg id="d-yuru" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4"><g fill="#100e0caa"><rect x="44" y="22" width="32" height="32" rx="6"/><rect x="8" y="60" width="32" height="32" rx="6"/><rect x="44" y="60" width="32" height="32" rx="6"/><rect x="80" y="60" width="32" height="32" rx="6"/></g><g fill="currentColor" stroke="none" font-size="18" font-weight="700" text-anchor="middle"><text x="60" y="45">W</text><text x="24" y="83">A</text><text x="60" y="83">S</text><text x="96" y="83">D</text></g></svg>
+<svg id="d-sal" viewBox="0 0 230 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g fill="#100e0caa"><rect x="38" y="30" width="28" height="28" rx="5"/><rect x="6" y="62" width="28" height="28" rx="5"/><rect x="38" y="62" width="28" height="28" rx="5"/><rect class="bs" x="70" y="62" width="28" height="28" rx="5"/></g><path d="M46 47l6-6 6 6M23 70l-6 6 6 6M46 73l6 6 6-6M81 70l6 6-6 6" stroke-width="3"/><path d="M112 60h14M119 53v14"/><rect x="140" y="28" width="84" height="64" rx="8" fill="#100e0caa"/><circle class="bs" cx="182" cy="60" r="10" fill="currentColor"/></svg>
+<svg id="d-blok" viewBox="0 0 230 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M52 24c14 8 26 10 38 10 0 34-12 54-38 66C26 88 14 68 14 34c12 0 24-2 38-10z" fill="#100e0caa"/><path d="M112 60h14M112 68h14"/><rect x="140" y="28" width="84" height="64" rx="8" fill="#100e0caa"/><circle class="bs" cx="168" cy="60" r="10" fill="currentColor"/><circle class="bs" cx="196" cy="60" r="10" fill="currentColor"/></svg>
+<svg id="d-tekme" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><rect x="10" y="40" width="42" height="42" rx="8" fill="#100e0caa"/><text x="31" y="70" fill="currentColor" stroke="none" font-size="25" font-weight="700" text-anchor="middle">E</text><path d="M72 28l16 0 0 34 22 10q4 8-2 14H72z" fill="#100e0caa"/></svg></div>
+<div id="ust"><h1 data-t="baslik">Viking Savaşı</h1></div>
+<button id="basla" data-t="oyna" data-a="aria-label"><svg viewBox="0 0 60 60" fill="currentColor"><path d="M14 6l40 24-40 24z"/></svg></button>
+<div id="alt"><button data-dil="tr">Türkçe</button><button data-dil="en">English</button><button id="ayarac" data-t="ayarlar">Ayarlar</button><a id="telefonlu" href="index.html" data-t="telefonlu">Telefonlu oyuna geç</a></div>
+<div id="son"><div id="sayi">0</div><div class="r"><svg viewBox="0 0 30 30" fill="currentColor"><path d="M5 8l5 5 5-8 5 8 5-5-2 15H7z"/></svg><span id="rekor">0</span></div><b data-t="tikla">Tıkla</b></div>
+<div id="menu"><div class="ic">
+<header><h2 data-t="ayarlar">Ayarlar</h2><button id="m-devam" class="ana" data-t="devam">Devam</button></header>
+<div class="iki"><section class="ayar">
+<p><span data-t="dil">Dil</span><span class="s"><button data-dil="tr">Türkçe</button><button data-dil="en">English</button></span></p>
+<p><span data-t="hassas">Bakış hızı</span><input type="range" id="a-has" min=".3" max="2.6" step=".05"></p>
+<p><span data-t="ses">Ses</span><input type="range" id="a-ses" min="0" max="1.4" step=".05"></p>
+<p><span data-t="kalkan">Kalkan</span><span class="s" data-ayar="kalkan"><button data-v="1" data-t="var">Var</button><button data-v="0" data-t="yok">Yok</button></span></p>
+<p><span data-t="yon">Yön seçimi</span><span class="s" data-ayar="yon"><button data-v="ok" data-t="ok">Yön tuşları</button><button data-v="fare" data-t="fare">Fare hareketi</button></span></p>
+<p><span data-t="kolay">Kolay blok</span><span class="s" data-ayar="kolay"><button data-v="1" data-t="acik">Açık</button><button data-v="0" data-t="kapali">Kapalı</button></span></p>
+<p><span data-t="grafik">Grafik</span><span class="s" data-ayar="grafik"><button data-v="oto" data-t="oto">Otomatik</button><button data-v="yuksek" data-t="yuksek">Yüksek</button><button data-v="dusuk" data-t="dusuk">Düşük</button></span></p>
+<p class="son"><button id="m-tam" data-t="tam">Tam ekran</button><button id="m-bastan" data-t="bastan">Baştan başla</button><button id="kay" data-t="kaynaklar">Kaynaklar</button></p></section>
+<section><h3 data-t="tuslar">Tuşlar</h3><dl>
+<dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd data-t="t_yuru"></dd><dt><kbd>Shift</kbd></dt><dd data-t="t_kos"></dd><dt data-t="touchpad"></dt><dd data-t="t_bak"></dd>
+<dt><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></dt><dd data-t="t_yon"></dd><dt data-t="tek"></dt><dd data-t="t_sal"></dd><dt data-t="cift"></dt><dd data-t="t_blok"></dd>
+<dt><kbd>E</kbd></dt><dd data-t="t_tekme"></dd><dt><kbd>Q</kbd></dt><dd data-t="t_kalkan"></dd><dt><kbd data-t="bosluk"></kbd></dt><dd data-t="t_kac"></dd><dt><kbd>F</kbd></dt><dd data-t="t_bitir"></dd><dt><kbd>Esc</kbd></dt><dd data-t="esc"></dd></dl></section>
+<section><h3 data-t="kombolar">Kombolar</h3><dl class="k">
+<dt><kbd>→</kbd><kbd>←</kbd><kbd>↑</kbd></dt><dd data-t="k_uclu"></dd><dt><kbd>↓</kbd><kbd>↑</kbd></dt><dd data-t="k_delyar"></dd><dt><kbd>←</kbd><kbd>←</kbd><kbd>→</kbd></dt><dd data-t="k_bicer"></dd><dt><kbd>→</kbd><kbd>↓</kbd></dt><dd data-t="k_yukari"></dd>
+<dt><kbd>E</kbd><i data-t="tek"></i></dt><dd data-t="k_tekme"></dd><dt><kbd>Q</kbd><kbd>↓</kbd></dt><dd data-t="k_kalkan"></dd><dt><i data-t="blok"></i><i data-t="tek"></i></dt><dd data-t="k_karsi"></dd></dl></section></div></div></div>
+<dialog id="kaynak"><h2 data-t="kaynaklar">Kaynaklar</h2>
+<p><span data-t="k_ses">Ses</span>: <a href="https://play0ad.com">0 A.D.</a> <span data-t="k_kayit">ses kayıtları</span> © Wildfire Games, <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> <span data-t="k_duz"></span>. Still North Media, lavender, rubberduck, Kenney, EZduzziteh (CC0).</p>
+<p><span data-t="k_model">Model ve doku</span>: Poly Haven (CC0), <span data-t="k_top">MakeHuman topluluğu</span> (CC0).</p>
+<p><span data-t="k_kod">Kod</span>: three.js, meshoptimizer, vrm-avatar-maker (© 2026 Flemming Funch) – MIT.</p><button data-t="kapat">Kapat</button></dialog>
+<script>{ const s = document.createElement('script'), v = document.documentElement.dataset.v; s.src = 'js/klavye.js' + (v ? '?v=' + v : ''); document.body.append(s); }</script>
+</body>
+</html>
