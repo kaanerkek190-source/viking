@@ -82,3 +82,4 @@
 /* gezinti */
 #gezi{position:fixed;inset:0;pointer-events:none;z-index:20;display:none}#gezi.ac{display:block}#gezi .gad{position:absolute;left:0;top:0;white-space:nowrap;font-size:17px;font-weight:600;line-height:1.2;color:#f3e8cf;text-shadow:0 1px 3px #000,0 0 10px #000a;opacity:0;transition:opacity .12s}#gezi .gad.ac{opacity:1}#gezi .gad.kc{font-size:14px;color:#e3cf9c}#gezi kbd{font:700 13px/1 sans-serif;background:#1b1610e0;border:1px solid #b59555;border-radius:4px;padding:3px 7px;margin-right:6px;color:#f5e6bd}
 #s-ek .dgn .cft{display:flex;justify-content:center;margin:10px 0}#s-ek .dgn .cft>*{width:150px;height:150px;border-radius:50%;border:3px solid #c9a24a}
+@media (max-height:640px){#s-ek.acilis .yn{zoom:.84;gap:4px}}
