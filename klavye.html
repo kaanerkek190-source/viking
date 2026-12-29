@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr" data-kok="assets/" data-sik="1" data-v="6aa9efd2">
+<html lang="tr" data-kok="assets/" data-sik="1" data-v="4d11a3b2">
 <head>
 <meta charset="utf-8">
 <title>Kanlı Sancak</title>
@@ -7,8 +7,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>(function(){var d;try{d=localStorage.vikingDil}catch(e){}if(d!=='tr'&&d!=='en'){d='en';try{if(/(^|,)tr/i.test((navigator.languages||[navigator.language]).join(','))||/Istanbul/.test(Intl.DateTimeFormat().resolvedOptions().timeZone))d='tr'}catch(e){}}document.documentElement.lang=d})();</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Alegreya+Sans:wght@500;700&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="klavye.css?v=6aa9efd2">
-<link rel="stylesheet" href="sefer.css?v=6aa9efd2">
+<link rel="stylesheet" href="klavye.css?v=4d11a3b2">
+<link rel="stylesheet" href="sefer.css?v=4d11a3b2">
 </head>
 <body>
 <div id="perde"><h1 data-t="baslik">Kanlı Sancak</h1><div><i id="dolu"></i></div><b id="yuzde">%1</b></div>
@@ -22,14 +22,14 @@ window.addEventListener('unhandledrejection', function (e) { hata(e.reason && e.
 <div id="hud">
 <svg id="yonler" viewBox="-60 -60 120 120" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><g data-y="ust"><path d="M-13-25L0-37 13-25"/></g><g data-y="alt"><path d="M-13 25L0 37 13 25"/></g><g data-y="sol"><path d="M-25-13L-37 0-25 13"/></g><g data-y="sag"><path d="M25-13L37 0 25 13"/></g><circle r="2.2" fill="currentColor" stroke="none"/></svg><div id="nisan"><i></i><i></i><i></i><i></i></div><svg id="sessiz" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15h7l9-8v26l-9-8H5zM28 15l8 10M36 15l-8 10"/></svg>
 <div id="guc"><b id="gB"></b><div class="c"><i id="gBc"></i></div><div class="c d"><i id="gOc"></i></div><b id="gO"></b></div>
-<div id="haber"></div><div id="rakam"></div><div id="yazi"></div><div id="ipucu"></div><div id="yerles" data-t="yerles"></div>
+<div id="haber"></div><div id="rakam"></div><div id="yazi"></div><div id="ipucu"></div><div id="kutu"></div>
 <div id="etiket"></div><div id="emir"></div><div id="gruplar"></div>
 <div id="can"><span id="silah"></span><div class="c"><i id="canI"></i></div></div>
 <button id="kurBasla" class="ana" data-t="savas_basla"></button></div>
 <section id="sonuc"><h1 id="sonB"></h1><table id="sonT"></table><div id="sonL"></div><button id="sonD" class="ana" data-t="devam"></button></section>
 <section id="ana"><h1 data-t="baslik">Kanlı Sancak</h1><nav>
 <button id="b-sefer" class="ana" data-t="yeni_sefer"></button><button id="b-devam" class="ana" data-t="sefer_devam"></button><button id="b-hizli" data-t="hizli"></button><button id="b-ayar" data-t="ayarlar"></button></nav>
-<footer><button data-dil="tr">Türkçe</button><button data-dil="en">English</button><button id="kay" data-t="kaynaklar"></button><a href="index.html" data-t="telefonlu"></a></footer></section>
+<footer><button data-dil="tr">Türkçe</button><button data-dil="en">English</button><button id="kay" data-t="kaynaklar"></button><a href="index.html" data-t="telefonlu"></a><button class="kilit" aria-label="Admin" title="Admin"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></footer></section>
 <section id="hizli" class="kutu"><h2 data-t="hizli"></h2><div class="iki"><div><h3 data-t="biz"></h3><p id="h-biz" class="s"></p></div><div><h3 data-t="onlar"></h3><p id="h-onlar" class="s"></p></div></div>
 <p><span data-t="asker"></span><span class="s" data-ayar="hBoy"><button data-v="30" data-t="n30"></button><button data-v="50" data-t="n50"></button><button data-v="100" data-t="n100"></button><button data-v="150" data-t="n150"></button><button data-v="200" data-t="n200"></button></span></p>
 <p><span data-t="arazi"></span><span class="s" data-ayar="hArazi"><button data-v="ova" data-t="a_ova"></button><button data-v="orman" data-t="a_orman"></button><button data-v="tepe" data-t="a_tepe"></button><button data-v="kiyi" data-t="a_kiyi"></button><button data-v="kar" data-t="a_kar"></button></span></p>
@@ -45,7 +45,7 @@ window.addEventListener('unhandledrejection', function (e) { hata(e.reason && e.
 <p><span data-t="ses"></span><input type="range" data-ay="ses" min="0" max="1.4" step=".05"></p>
 <p><span data-t="grafik"></span><span class="s" data-ayar="grafik"><button data-v="oto" data-t="oto"></button><button data-v="yuksek" data-t="yuksek"></button><button data-v="dusuk" data-t="dusuk"></button></span></p>
 <p><span data-t="dil"></span><span class="s"><button data-dil="tr">Türkçe</button><button data-dil="en">English</button></span></p>
-<p class="son"><button id="m-tam" data-t="tam"></button><button id="m-cekil" data-t="cekil"></button></p></div>
+<p class="son"><button id="m-tam" data-t="tam"></button><button class="kilit" aria-label="Admin" title="Admin"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button><button id="m-cekil" data-t="cekil"></button></p></div>
 <div><dl id="tuslar"></dl></div></div></section>
 <dialog id="kaynak"><h2 data-t="kaynaklar">Kaynaklar</h2>
 <p><span data-t="k_ses">Ses</span>: <a href="https://play0ad.com">0 A.D.</a> <span data-t="k_kayit">ses kayıtları</span> © Wildfire Games, <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> <span data-t="k_duz"></span>. Still North Media, lavender, rubberduck, Kenney, EZduzziteh (CC0).</p>

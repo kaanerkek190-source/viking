@@ -49,3 +49,11 @@
 /* büyük ekranda her şey büyür */
 @media (min-width:1700px) and (min-height:900px){#s-ui{zoom:1.25}#s-et .yaz{font-size:18px}#s-et .yaz.sehir{font-size:26px}#s-et .yaz.kale{font-size:22px}#s-et .yaz.koy{font-size:17px}#s-et .say{font-size:20px}#s-et .say.ben{font-size:23px}#s-et .say em{font-size:16px}}
 @media (min-width:2400px) and (min-height:1300px){#s-ui{zoom:1.7}}
+
+/* yüz yüze konuşma */
+#sefer.konusta #s-et,#sefer.konusta #s-har{display:none}#s-ek.konus{left:0;top:0;right:0;bottom:0;pointer-events:none;background:linear-gradient(90deg,#0000 45%,#0a0705a8 78%,#0a0705d0)}
+#s-ek .kn{position:absolute;right:5vw;bottom:9vh;width:min(470px,44vw);pointer-events:auto;text-shadow:0 1px 3px #000}#s-ek .kad{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}#s-ek .kad b{font:700 34px/1.1 "Grenze Gotisch",serif;color:#f4e6c4}#s-ek .kad span{color:#c9b58c;font-weight:500}
+#s-ek .ksz{font-size:23px;line-height:1.32;margin:12px 0 20px;min-height:30px}#s-ek .kn .mn{gap:0}#s-ek .kn .b{background:linear-gradient(90deg,#1a130dd9,#1a130d73);border:0;border-left:3px solid #6b5338;border-radius:0;min-height:46px;margin-bottom:4px;box-shadow:none;font-size:18.5px}#s-ek .kn .b:hover:not(:disabled){background:linear-gradient(90deg,#5a4227e6,#5a422773);border-color:var(--al)}#s-ek .kn .b.ana{border-color:#dd7a4c;background:linear-gradient(90deg,#8c3315e0,#8c331560)}#s-ek .kn .b.ana:hover:not(:disabled){background:linear-gradient(90deg,#b84a22f0,#b84a2280)}#s-ek .kn .b small{font-size:16px}
+#s-ek .gkars{position:absolute;top:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:0!important;text-shadow:0 1px 4px #000}#s-ek .gkars b{font-size:30px}#s-ek .gkars .gc{width:min(260px,24vw);margin:0;box-shadow:0 0 0 1px #0008}#s-ek .gkars .arma{width:40px}#s-ek .gkars.od{top:26px}
+#s-ek img.yuz{object-fit:cover;object-position:50% 20%}#s-ek .ik.kc{width:15px;height:15px;color:#a8977a;opacity:.8}#s-alt .dg button{min-width:50px!important;padding:11px 8px 9px!important}#s-alt .dg .ik{width:26px!important;height:26px!important}
+@media (max-width:760px){#s-ek .kn{right:3vw;left:3vw;width:auto;bottom:3vh}#s-ek.konus{background:linear-gradient(#0000 40%,#0a0705d8 80%)}}
