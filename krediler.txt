@@ -5,6 +5,15 @@ SES
   http://creativecommons.org/licenses/by-sa/3.0/   http://www.wildfiregames.com/
   Kayıtlar kesildi, seviyeleri düzenlendi ve tek pakette toplandı. public/assets/ses içindeki paket aynı lisansla (CC BY-SA 3.0) paylaşılır.
 - Still North Media kılıç/balta kayıtları, lavender (Organic Wooshes, Kitchen Knives), rubberduck (80 CC0 RPG SFX), Kenney (RPG Audio), EZduzziteh (Squish Sounds): CC0
+- Köy hayvanları ve çevre sesleri (public/assets/klv/ses): freesound.org kayıtları, ESC-50 derlemesi (github.com/karolpiczak/ESC-50) üzerinden alındı; yalnız kendi lisansı CC0 ya da CC BY olanlar kullanıldı. Kayıtlar kesildi, süzüldü, seviyeleri düzenlendi.
+  Creative Commons Attribution (CC BY, http://creativecommons.org/licenses/by/3.0/; güncel sürüm her kaydın sayfasındadır):
+    tavuk1, tavuk4: "20110503_clucking.05.wav", "20110503_clucking.04.wav", dobroide  (freesound.org/people/dobroide/sounds/120587, .../120586)
+    tavuk2: "Two Chickens Talking", SquaredGlasses  (freesound.org/people/SquaredGlasses/sounds/253649)
+    tavuk3: "Pieni kanala / Small henhouse, hens cackling", YleArkisto  (freesound.org/people/YleArkisto/sounds/248341)
+    koyun1, koyun3: "110419-000_sheep_bleating.wav", reinsamba  (freesound.org/people/reinsamba/sounds/119161)
+    koyun2, koyun4: "Barn Sounds", bone666138  (freesound.org/people/bone666138/sounds/198891)
+  CC0: "rooster.wav" bob58 (164859), "Cock-a-doodle-doo" cocoricosound (208021), "Dog Barks.wav" UnderlinedDesigns (191687), "DogBARKING.wav" ahill86 (207124), "Pig_Grunts_Snorts_Breathing" tompallant (257858),
+    "crow 1" pepv (188287), "crow.wav" nigelcoop (75162), "Birds-Crow & Song Birds.wav" Bansemer (117293), "WoodSaw1.wav" Pingel (9886), "Woodshop sawing planing.wav" BitsyMcNics (251645), "sorana bells_sette_casa.wav" dADDoiT (56926)
 
 MODEL VE DOKU
 - Poly Haven (polyhaven.com): CC0
