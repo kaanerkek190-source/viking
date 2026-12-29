@@ -43,3 +43,4 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;align-items:center;f
 
 body.bitti-sv #hud,body:has(#sonuc.zafer.ac) #hud,body:has(#sonuc.yenilgi.ac) #hud,body:has(#sonuc.cekilme.ac) #hud{visibility:hidden}body:has(.kutu.ac) #ana>h1,body:has(.kutu.ac) #ana>nav,body:has(.kutu.ac) #ana>footer{visibility:hidden}
 #guc::before{content:"";position:absolute;inset:-6px -14px;z-index:-1;background:linear-gradient(90deg,#0000,#0008 18%,#0008 82%,#0000);border-radius:4px}body{font-variant-numeric:lining-nums tabular-nums}
+body,#yazi,kbd{font-variant-numeric:lining-nums}
